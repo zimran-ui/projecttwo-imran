@@ -1,0 +1,37 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} - MovieSite</title>
+
+    <!-- Bootstrap, Bootstrap Icons and Google Fonts link tags go here -->
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+    <div class="auth">
+
+        <!-- LEFT SIDE -->
+        <aside class="auth-side">
+            <a class="brand" href="{% url 'home' %}">MovieSite</a>
+            <div class="side-copy">
+                <h2>{% block side_title %}{% endblock %}</h2>
+                <p>{% block side_text %}{% endblock %}</p>
+            </div>
+        </aside>
+
+        <!-- RIGHT SIDE -->
+        <main class="auth-main">
+            <div class="auth-card">
+                {% for message in messages %}
+                    <div class="alert alert-next small">{{ message }}</div>
+                {% endfor %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>
